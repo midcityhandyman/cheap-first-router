@@ -162,5 +162,6 @@ class MockCheapProvider(Provider):
             labels = list(task.labels)
             return {"label": labels[(labels.index(output["label"]) + 1) % len(labels)]}
         if task.kind == "summarise":
-            return {"summary": " ".join(_sentences(task.text)[-1].split()[: task.max_words])}
+            sentences = _sentences(task.text)
+            return {"summary": " ".join((sentences[-1] if sentences else "").split()[: task.max_words])}
         return output
